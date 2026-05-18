@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boutique | Curated Fashion & Lifestyle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">Boutique</a>
+            <nav class="main-nav" aria-label="Primary navigation">
+                <a href="#collections">Collections</a>
+                <a href="#new-arrivals">New Arrivals</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="nav-toggle" aria-label="Toggle navigation">Menu</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <span class="eyebrow">Welcome to your curated wardrobe</span>
+                    <h1>Elegant fashion for every story.</h1>
+                    <p>Discover effortless style, timeless essentials, and exclusive pieces designed for the modern tastemaker.</p>
+                    <div class="hero-actions">
+                        <a href="#collections" class="btn btn-primary">Shop Collections</a>
+                        <a href="#new-arrivals" class="btn btn-secondary">See New Arrivals</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="featured-card">
+                        <span class="featured-label">Best Seller</span>
+                        <h2>Signature Linen Dress</h2>
+                        <p>Lightweight, versatile, and tailored for warm days.</p>
+                        <div class="price-row">
+                            <span class="price">$98</span>
+                            <a href="#collections" class="btn btn-tertiary">View Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="collections" class="section collections-section">
+            <div class="container section-header">
+                <h2>Featured collections</h2>
+                <p>Seasonal looks, essential basics, and artisan pieces to refresh your wardrobe.</p>
+            </div>
+            <div class="product-grid">
+                <article class="product-card">
+                    <div class="product-image product-image-1"></div>
+                    <div class="product-info">
+                        <span class="product-category">Dresses</span>
+                        <h3>Modern Midi Dress</h3>
+                        <p>Soft silhouettes with rich color palettes for effortless styling.</p>
+                        <span class="product-price">$110</span>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-image product-image-2"></div>
+                    <div class="product-info">
+                        <span class="product-category">Outerwear</span>
+                        <h3>Classic Trench Coat</h3>
+                        <p>A refined layer crafted with premium finishes and a tailored fit.</p>
+                        <span class="product-price">$178</span>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-image product-image-3"></div>
+                    <div class="product-info">
+                        <span class="product-category">Accessories</span>
+                        <h3>Leather Crossbody</h3>
+                        <p>Minimal design with perfect proportions for everyday carry.</p>
+                        <span class="product-price">$72</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="new-arrivals" class="section arrivals-section">
+            <div class="container section-header">
+                <h2>New arrivals</h2>
+                <p>Fresh drops crafted for the season — delivered with modern elegance.</p>
+            </div>
+            <div class="arrivals-grid">
+                <article class="arrival-card">
+                    <div class="arrival-image arrival-image-1"></div>
+                    <h3>Textured Knit Set</h3>
+                    <span>Layered comfort meets sculpted tailoring.</span>
+                </article>
+                <article class="arrival-card">
+                    <div class="arrival-image arrival-image-2"></div>
+                    <h3>Silk Wrap Blouse</h3>
+                    <span>A polished piece with fluid movement.</span>
+                </article>
+                <article class="arrival-card">
+                    <div class="arrival-image arrival-image-3"></div>
+                    <h3>Statement Hoops</h3>
+                    <span>Designed to elevate both day and evening looks.</span>
+                </article>
+            </div>
+        </section>
+
+        <section id="about" class="section about-section">
+            <div class="container about-grid">
+                <div>
+                    <h2>Designed for effortless luxury</h2>
+                    <p>Our boutique celebrates understated luxury, thoughtful design, and pieces that feel as good as they look. Every item is selected for modern wardrobes that value quality, sustainability, and refined detail.</p>
+                </div>
+                <div class="about-features">
+                    <div class="feature-card">
+                        <strong>Curated pieces</strong>
+                        <p>Handpicked collections for timeless everyday style.</p>
+                    </div>
+                    <div class="feature-card">
+                        <strong>Quality craftsmanship</strong>
+                        <p>Premium materials and elevated finishes you can feel.</p>
+                    </div>
+                    <div class="feature-card">
+                        <strong>Thoughtful service</strong>
+                        <p>Seamless shopping with personalized attention.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section subscribe-section">
+            <div class="container subscribe-card">
+                <div>
+                    <h2>Stay in the loop</h2>
+                    <p>Join our mailing list for exclusive launches, styling tips, and early access.</p>
+                </div>
+                <form id="subscribe-form" class="subscribe-form">
+                    <input type="email" id="email" placeholder="Enter your email" aria-label="Email address" required />
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+                <p class="subscribe-message" aria-live="polite"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© 2026 Boutique. Curated fashion for modern living.</p>
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <a href="#collections">Collections</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
