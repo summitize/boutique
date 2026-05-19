@@ -1,25 +1,43 @@
 {
   "name": "vastrika-boutique",
-  "version": "1.0.0",
-  "description": "Premium e-commerce website for ethnic Indian fashion boutique",
+  "version": "2.0.0",
+  "description": "Premium full-stack e-commerce platform for ethnic Indian fashion boutique",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "type-check": "tsc --noEmit"
   },
   "dependencies": {
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "next": "^14.0.0",
-    "zustand": "^4.4.1"
+    "zustand": "^4.4.1",
+    "next-auth": "^4.24.0",
+    "@supabase/supabase-js": "^2.38.0",
+    "@supabase/auth-helpers-nextjs": "^0.7.0",
+    "cloudinary-next": "^1.0.0",
+    "react-hot-toast": "^2.4.1",
+    "react-dropzone": "^14.2.3",
+    "axios": "^1.6.0",
+    "zod": "^3.22.0",
+    "bcryptjs": "^2.4.3",
+    "jose": "^4.14.0",
+    "clsx": "^2.0.0"
   },
   "devDependencies": {
     "tailwindcss": "^3.3.0",
     "postcss": "^8.4.31",
     "autoprefixer": "^10.4.16",
+    "@tailwindcss/forms": "^0.5.7",
     "eslint": "^8.50.0",
-    "eslint-config-next": "^14.0.0"
+    "eslint-config-next": "^14.0.0",
+    "typescript": "^5.2.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/node": "^20.5.0",
+    "@types/bcryptjs": "^2.4.6"
   }
 }
