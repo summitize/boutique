@@ -226,7 +226,9 @@ if (envExists) {
   cloudinaryKey = env.parsed?.CLOUDINARY_API_KEY;
 }
 
-const hasCloudinary = cloudinaryName && cloudinaryKey && cloudinaryName.length > 0 && cloudinaryKey.length > 0;
+const hasCloudinary = cloudinaryName && cloudinaryKey &&
+                      !cloudinaryName.startsWith('your-') &&
+                      !cloudinaryKey.startsWith('your-');
 
 check(hasCloudinary, 'Cloudinary credentials configured', 
   'Cloudinary credentials missing - get from cloudinary.com dashboard');

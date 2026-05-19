@@ -137,15 +137,15 @@ CREATE TABLE IF NOT EXISTS order_items (
 );
 
 -- Create indexes for better query performance
-CREATE INDEX idx_users_email ON users(email);
-CREATE INDEX idx_products_category ON products(category_id);
-CREATE INDEX idx_products_featured ON products(is_featured);
-CREATE INDEX idx_products_trending ON products(is_trending);
-CREATE INDEX idx_cart_items_user ON cart_items(user_id);
-CREATE INDEX idx_orders_user ON orders(user_id);
-CREATE INDEX idx_order_items_order ON order_items(order_id);
-CREATE INDEX idx_addresses_user ON addresses(user_id);
-CREATE INDEX idx_product_images_product ON product_images(product_id);
+CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
+CREATE INDEX IF NOT EXISTS idx_products_category ON products(category_id);
+CREATE INDEX IF NOT EXISTS idx_products_featured ON products(is_featured);
+CREATE INDEX IF NOT EXISTS idx_products_trending ON products(is_trending);
+CREATE INDEX IF NOT EXISTS idx_cart_items_user ON cart_items(user_id);
+CREATE INDEX IF NOT EXISTS idx_orders_user ON orders(user_id);
+CREATE INDEX IF NOT EXISTS idx_order_items_order ON order_items(order_id);
+CREATE INDEX IF NOT EXISTS idx_addresses_user ON addresses(user_id);
+CREATE INDEX IF NOT EXISTS idx_product_images_product ON product_images(product_id);
 
 -- Create RLS (Row Level Security) policies
 ALTER TABLE users ENABLE ROW LEVEL SECURITY;
@@ -154,41 +154,52 @@ ALTER TABLE addresses ENABLE ROW LEVEL SECURITY;
 ALTER TABLE orders ENABLE ROW LEVEL SECURITY;
 
 -- Policy for users table (users can only see themselves)
+DROP POLICY IF EXISTS "Users can view their own data" ON users;
 CREATE POLICY "Users can view their own data" ON users
-  FOR SELECT USING (auth.uid()::text = id::text);
+  FOR SELECT USING (auth.uid() = id);
 
+DROP POLICY IF EXISTS "Admin can view all users" ON users;
 CREATE POLICY "Admin can view all users" ON users
-  FOR SELECT USING ((SELECT role FROM users WHERE id = auth.uid()::text) = 'admin');
+  FOR SELECT USING ((SELECT role FROM users WHERE id = auth.uid()) = 'admin');
 
 -- Policy for cart_items (users can only see their own cart)
+DROP POLICY IF EXISTS "Users can view their own cart" ON cart_items;
 CREATE POLICY "Users can view their own cart" ON cart_items
-  FOR SELECT USING (auth.uid()::text = user_id::text);
+  FOR SELECT USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can insert their own cart" ON cart_items;
 CREATE POLICY "Users can insert their own cart" ON cart_items
-  FOR INSERT WITH CHECK (auth.uid()::text = user_id::text);
+  FOR INSERT WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can update their own cart" ON cart_items;
 CREATE POLICY "Users can update their own cart" ON cart_items
-  FOR UPDATE USING (auth.uid()::text = user_id::text);
+  FOR UPDATE USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can delete their own cart" ON cart_items;
 CREATE POLICY "Users can delete their own cart" ON cart_items
-  FOR DELETE USING (auth.uid()::text = user_id::text);
+  FOR DELETE USING (auth.uid() = user_id);
 
 -- Policy for addresses
+DROP POLICY IF EXISTS "Users can view their own addresses" ON addresses;
 CREATE POLICY "Users can view their own addresses" ON addresses
-  FOR SELECT USING (auth.uid()::text = user_id::text);
+  FOR SELECT USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can insert their own addresses" ON addresses;
 CREATE POLICY "Users can insert their own addresses" ON addresses
-  FOR INSERT WITH CHECK (auth.uid()::text = user_id::text);
+  FOR INSERT WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can update their own addresses" ON addresses;
 CREATE POLICY "Users can update their own addresses" ON addresses
-  FOR UPDATE USING (auth.uid()::text = user_id::text);
+  FOR UPDATE USING (auth.uid() = user_id);
 
 -- Policy for orders
+DROP POLICY IF EXISTS "Users can view their own orders" ON orders;
 CREATE POLICY "Users can view their own orders" ON orders
-  FOR SELECT USING (auth.uid()::text = user_id::text);
+  FOR SELECT USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Admin can view all orders" ON orders;
 CREATE POLICY "Admin can view all orders" ON orders
-  FOR SELECT USING ((SELECT role FROM users WHERE id = auth.uid()::text) = 'admin');
+  FOR SELECT USING ((SELECT role FROM users WHERE id = auth.uid()) = 'admin');
 
 -- Products, categories, and coupons are publicly readable
 ALTER TABLE products DISABLE ROW LEVEL SECURITY;
