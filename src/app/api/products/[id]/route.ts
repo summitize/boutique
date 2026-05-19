@@ -6,7 +6,7 @@ import { ApiResponse, Product } from '@/types';
 
 // GET /api/products/[id]
 export async function GET(
-  req: NextRequest,
+  _req: NextRequest,
   { params }: { params: { id: string } }
 ) {
   try {
@@ -101,7 +101,7 @@ export async function PUT(
 
 // DELETE /api/products/[id] (Admin only)
 export async function DELETE(
-  req: NextRequest,
+  _req: NextRequest,
   { params }: { params: { id: string } }
 ) {
   try {

@@ -5,7 +5,7 @@ import { authOptions } from '@/lib/auth';
 import { ApiResponse, Order } from '@/types';
 
 // GET /api/orders
-export async function GET(req: NextRequest) {
+export async function GET(_req: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
 

@@ -6,7 +6,7 @@ import { ApiResponse, Order } from '@/types';
 
 // GET /api/orders/[id]
 export async function GET(
-  req: NextRequest,
+  _req: NextRequest,
   { params }: { params: { id: string } }
 ) {
   try {
@@ -44,6 +44,13 @@ export async function GET(
       .select('id')
       .eq('email', session.user.email)
       .single();
+
+    if (!userData) {
+      return NextResponse.json(
+        { success: false, error: 'User not found' },
+        { status: 404 }
+      );
+    }
 
     if (order.user_id !== userData.id && (session.user as any).role !== 'admin') {
       return NextResponse.json(

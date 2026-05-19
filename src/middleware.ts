@@ -51,6 +51,8 @@ export const middleware = withAuth(
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|public).*)',
+    '/admin/:path*',
+    '/account/:path*',
+    '/checkout/:path*',
   ],
 };

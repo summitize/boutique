@@ -34,9 +34,9 @@ export default function AboutPage() {
                 contemporary.
               </p>
               <p className="text-gray-700 leading-relaxed text-lg">
-                From elegant Punjabi suits to charming kids' collections, every piece
-                in our boutique is selected with care and love. We're not just selling
-                clothes; we're celebrating Indian heritage and femininity.
+                From elegant Punjabi suits to charming kids&apos; collections, every piece
+                in our boutique is selected with care and love. We&apos;re not just selling
+                clothes; we&apos;re celebrating Indian heritage and femininity.
               </p>
             </div>
             <div className="relative">

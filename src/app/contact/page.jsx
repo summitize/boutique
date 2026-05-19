@@ -47,7 +47,7 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="font-display text-5xl mb-4">Get in Touch</h1>
           <p className="text-peach/90 text-lg">
-            We'd love to hear from you. Drop us a message!
+            We&apos;d love to hear from you. Drop us a message!
           </p>
         </div>
       </div>
@@ -158,7 +158,7 @@ export default function ContactPage() {
 
               {submitted && (
                 <div className="bg-green-50 border border-green-200 text-green-800 px-4 py-4 rounded mb-6 animate-fade-in">
-                  ✓ Thank you for your message! We'll get back to you soon.
+                  ✓ Thank you for your message! We&apos;ll get back to you soon.
                 </div>
               )}
 
@@ -274,7 +274,7 @@ export default function ContactPage() {
               },
               {
                 q: 'What is your return policy?',
-                a: 'We offer hassle-free returns within 7 days of delivery. Simply contact us and we\'ll arrange a return pickup.',
+                a: 'We offer hassle-free returns within 7 days of delivery. Simply contact us and we will arrange a return pickup.',
               },
               {
                 q: 'Do you offer size exchanges?',

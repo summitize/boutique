@@ -4,6 +4,13 @@ Thumbs.db
 
 # Node dependencies
 node_modules/
+.next/
+*.tsbuildinfo
+.next-dev.*.log
+
+# Environment files
+.env
+.env*.local
 
 # Editor directories
 .vscode/

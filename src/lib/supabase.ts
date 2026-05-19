@@ -2,16 +2,17 @@ import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
+const fallbackSupabaseUrl = 'https://placeholder.supabase.co';
+const fallbackSupabaseKey = 'placeholder-key';
 
-if (!supabaseUrl || !supabaseKey) {
-  throw new Error('Missing Supabase environment variables');
-}
-
-export const supabase = createClient(supabaseUrl, supabaseKey);
+export const supabase = createClient(
+  supabaseUrl || fallbackSupabaseUrl,
+  supabaseKey || fallbackSupabaseKey
+);
 
 export const supabaseAdmin = createClient(
-  supabaseUrl,
-  process.env.SUPABASE_SERVICE_ROLE_KEY || ''
+  supabaseUrl || fallbackSupabaseUrl,
+  process.env.SUPABASE_SERVICE_ROLE_KEY || fallbackSupabaseKey
 );
 
 // Helper function to get current user

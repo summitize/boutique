@@ -21,7 +21,7 @@ export async function PUT(
 
     const body = await req.json();
 
-    const { data: updated, error } = await supabaseAdmin
+    const { error } = await supabaseAdmin
       .from('cart_items')
       .update({
         quantity: body.quantity,
@@ -50,7 +50,7 @@ export async function PUT(
 
 // DELETE /api/cart/[id]
 export async function DELETE(
-  req: NextRequest,
+  _req: NextRequest,
   { params }: { params: { id: string } }
 ) {
   try {

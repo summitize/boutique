@@ -63,7 +63,8 @@ log('\n🚀 Vastrika Boutique - Setup Verification\n');
 // Check 1: Node.js version
 section('1️⃣  Node.js & npm');
 const nodeVersion = process.version;
-const nodeOk = process.version.startsWith('v18') || process.version.startsWith('v19') || process.version.startsWith('v20');
+const nodeMajor = Number(process.versions.node.split('.')[0]);
+const nodeOk = nodeMajor >= 18;
 check(nodeOk, `Node.js version OK: ${nodeVersion}`, `Node.js version should be 18+, got: ${nodeVersion}`);
 if (!nodeOk) allPass = false;
 
@@ -158,7 +159,7 @@ if (!depsInstalled) {
   allPass = false;
 } else {
   // Check for critical packages
-  const criticalPackages = ['next', 'next-auth', '@supabase/supabase-js', 'cloudinary-next'];
+  const criticalPackages = ['next', 'next-auth', '@supabase/supabase-js', 'cloudinary'];
   const missingPackages = [];
   
   for (const pkg of criticalPackages) {

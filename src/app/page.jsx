@@ -173,7 +173,7 @@ export default function Home() {
                     <span key={i}>★</span>
                   ))}
                 </div>
-                <p className="text-gray-700 italic">"{testimonial.text}"</p>
+                <p className="text-gray-700 italic">&quot;{testimonial.text}&quot;</p>
               </div>
             ))}
           </div>

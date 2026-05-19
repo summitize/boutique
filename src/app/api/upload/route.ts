@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
       imageOrder = (images?.length || 0) > 0 ? (images?.[0]?.order || 0) + 1 : 1;
     }
 
-    const { data: image, error } = await supabaseAdmin
+    const { error } = await supabaseAdmin
       .from('product_images')
       .insert([
         {
