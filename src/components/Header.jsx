@@ -2,12 +2,15 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { signOut, useSession } from 'next-auth/react';
 import { useCartStore } from '@/lib/store';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const cartItems = useCartStore((state) => state.cartItems);
   const totalItems = useCartStore((state) => state.getTotalItems());
+  const { data: session } = useSession();
+  const userRole = session?.user?.role;
 
   return (
     <header className="sticky top-0 z-50 bg-cream shadow-soft">
@@ -49,10 +52,42 @@ export default function Header() {
             >
               Contact
             </Link>
+            {userRole === 'admin' && (
+              <Link
+                href="/admin"
+                className="text-gray-700 hover:text-maroon font-medium text-sm"
+              >
+                Admin
+              </Link>
+            )}
           </nav>
 
           {/* Right Side Icons */}
           <div className="flex items-center space-x-6">
+            {session?.user ? (
+              <div className="hidden sm:flex items-center gap-3">
+                <Link
+                  href="/account"
+                  className="text-sm font-semibold text-maroon hover:text-gold"
+                >
+                  Account
+                </Link>
+                <button
+                  onClick={() => signOut({ callbackUrl: '/' })}
+                  className="text-sm font-semibold text-gray-600 hover:text-maroon"
+                >
+                  Sign out
+                </button>
+              </div>
+            ) : (
+              <Link
+                href="/auth/login"
+                className="hidden sm:inline-block text-sm font-semibold text-maroon hover:text-gold"
+              >
+                Sign in
+              </Link>
+            )}
+
             {/* Cart Icon */}
             <Link href="/cart" className="relative group">
               <svg
@@ -133,6 +168,43 @@ export default function Header() {
           >
             Contact
           </Link>
+          {userRole === 'admin' && (
+            <Link
+              href="/admin"
+              className="block text-gray-700 hover:text-maroon font-medium py-2"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Admin
+            </Link>
+          )}
+          {session?.user ? (
+            <>
+              <Link
+                href="/account"
+                className="block text-gray-700 hover:text-maroon font-medium py-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Account
+              </Link>
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  signOut({ callbackUrl: '/' });
+                }}
+                className="block w-full text-left text-gray-700 hover:text-maroon font-medium py-2"
+              >
+                Sign out
+              </button>
+            </>
+          ) : (
+            <Link
+              href="/auth/login"
+              className="block text-gray-700 hover:text-maroon font-medium py-2"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Sign in
+            </Link>
+          )}
         </nav>
       )}
     </header>

@@ -1,6 +1,7 @@
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import SessionProvider from '@/components/providers/SessionProvider';
 
 export const metadata = {
   title: 'Vastrika Boutique - Premium Ethnic Fashion',
@@ -35,9 +36,11 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <Header />
-        <main className="min-h-screen">{children}</main>
-        <Footer />
+        <SessionProvider>
+          <Header />
+          <main className="min-h-screen">{children}</main>
+          <Footer />
+        </SessionProvider>
       </body>
     </html>
   );
