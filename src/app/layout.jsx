@@ -2,6 +2,7 @@ import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SessionProvider from '@/components/providers/SessionProvider';
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata = {
   title: 'Vastrika Boutique - Premium Ethnic Fashion',
@@ -41,6 +42,7 @@ export default function RootLayout({ children }) {
           <main className="min-h-screen">{children}</main>
           <Footer />
         </SessionProvider>
+        <Analytics />
       </body>
     </html>
   );
